@@ -24,13 +24,39 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: 'ASCO Traders | Premium LED Rope, Profile & Track Lights in Pakistan',
+  title: {
+    default: 'ASCO Traders | Premium LED Rope, Profile & Track Lights in Pakistan',
+    template: '%s | ASCO Traders',
+  },
   description:
     'ASCO Traders delivers premium LED lighting solutions in Pakistan. Explore high-efficiency rope lights, connectors, aluminium profile channels, accessories, and track lights.',
-  // TODO: REMOVE BEFORE LAUNCH - Temporary testing deployment directive
+  keywords: [
+    'LED rope light Pakistan',
+    '220V LED rope light',
+    'LED profile light Pakistan',
+    'aluminium LED channel',
+    'magnetic track light Pakistan',
+    'LED connectors and accessories',
+    'ASCO Traders',
+    'ASCO Innovative Technologies',
+    'architectural lighting Pakistan',
+  ],
+  authors: [{ name: 'ASCO Innovative Technologies', url: siteConfig.siteUrl }],
+  creator: 'ASCO Innovative Technologies',
+  publisher: 'ASCO Innovative Technologies',
+  alternates: {
+    canonical: siteConfig.siteUrl,
+  },
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   icons: {
     icon: '/favicon.png',
@@ -41,7 +67,7 @@ export const metadata: Metadata = {
     title: 'ASCO Traders | Premium LED Rope, Strip & Profile Lights in Pakistan',
     description:
       'Premium LED lighting solutions for modern homes, commercial spaces, and architectural applications across Pakistan.',
-    url: 'https://www.ascotraders.com',
+    url: siteConfig.siteUrl,
     siteName: 'ASCO Traders',
     locale: 'en_US',
     type: 'website',
@@ -68,20 +94,21 @@ const jsonLd = {
   '@type': 'Organization',
   name: 'ASCO Innovative Technologies',
   alternateName: 'Asco Traders',
-  url: 'https://www.ascotraders.com',
-  logo: 'https://www.ascotraders.com/logo.png',
-  email: 'info@ascotraders.com',
+  url: siteConfig.siteUrl,
+  logo: `${siteConfig.siteUrl}/logo.png`,
+  email: siteConfig.email,
   contactPoint: [
     {
       '@type': 'ContactPoint',
       telephone: siteConfig.phones[0].tel,
       contactType: 'customer service',
       areaServed: 'PK',
+      availableLanguage: ['English', 'Urdu'],
     },
   ],
   address: {
     '@type': 'PostalAddress',
-    addressCountry: 'Pakistan',
+    addressCountry: 'PK',
   },
   sameAs: siteConfig.socialLinks.map((s) => s.url),
 };

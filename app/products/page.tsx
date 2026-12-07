@@ -1,13 +1,33 @@
 import type { Metadata } from 'next';
+import { siteConfig } from '@/lib/site';
 import { ProductsHero } from '@/components/ProductsHero';
 import { ProductsCatalog } from '@/components/ProductsCatalog';
 import { GlowDivider } from '@/components/GlowDivider';
 import { StayUpdated } from '@/components/StayUpdated';
 
 export const metadata: Metadata = {
-  title: 'Products | ASCO Innovative Technologies',
+  title: 'Products',
   description:
     'Browse ASCO’s comprehensive catalog of 220V continuous LED rope lights, connectors, architectural aluminium profile channels, accessories, and track lights in Pakistan.',
+  alternates: {
+    canonical: `${siteConfig.siteUrl}/products`,
+  },
+  openGraph: {
+    title: 'Products | ASCO Traders',
+    description:
+      'Browse ASCO’s comprehensive catalog of 220V continuous LED rope lights, connectors, architectural aluminium profile channels, accessories, and track lights in Pakistan.',
+    url: `${siteConfig.siteUrl}/products`,
+    siteName: 'ASCO Traders',
+    type: 'website',
+    images: ['/asco_separate_images_webp/01_modern_house_hero.webp'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Products | ASCO Traders',
+    description:
+      'Browse ASCO’s comprehensive catalog of 220V continuous LED rope lights, connectors, architectural aluminium profile channels, accessories, and track lights in Pakistan.',
+    images: ['/asco_separate_images_webp/01_modern_house_hero.webp'],
+  },
 };
 
 export default function ProductsPage() {

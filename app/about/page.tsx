@@ -1,13 +1,33 @@
 import type { Metadata } from 'next';
+import { siteConfig } from '@/lib/site';
 import { AboutHero } from '@/components/AboutHero';
 import { AboutStory } from '@/components/AboutStory';
 import { StayUpdated } from '@/components/StayUpdated';
 import { GlowDivider } from '@/components/GlowDivider';
 
 export const metadata: Metadata = {
-  title: 'About Us | ASCO Innovative Technologies',
+  title: 'About Us',
   description:
     'Learn about ASCO Innovative Technologies, Pakistan’s premier manufacturer and distributor of direct mains LED rope lights, neon flex, and modern architectural lighting systems.',
+  alternates: {
+    canonical: `${siteConfig.siteUrl}/about`,
+  },
+  openGraph: {
+    title: 'About Us | ASCO Traders',
+    description:
+      'Learn about ASCO Innovative Technologies, Pakistan’s premier manufacturer and distributor of direct mains LED rope lights, neon flex, and modern architectural lighting systems.',
+    url: `${siteConfig.siteUrl}/about`,
+    siteName: 'ASCO Traders',
+    type: 'website',
+    images: ['/asco_separate_images_webp/about/about-asco-page.webp'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About Us | ASCO Traders',
+    description:
+      'Learn about ASCO Innovative Technologies, Pakistan’s premier manufacturer and distributor of direct mains LED rope lights, neon flex, and modern architectural lighting systems.',
+    images: ['/asco_separate_images_webp/about/about-asco-page.webp'],
+  },
 };
 
 export default function AboutPage() {

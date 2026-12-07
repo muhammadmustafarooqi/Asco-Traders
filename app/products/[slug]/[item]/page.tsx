@@ -54,8 +54,11 @@ export async function generateMetadata({ params }: ItemPageProps): Promise<Metad
   const itemUrl = `${siteConfig.siteUrl}/products/${category.slug}/${item.id}`;
 
   return {
-    title: `${item.name} | ASCO Traders`,
+    title: item.name,
     description,
+    alternates: {
+      canonical: itemUrl,
+    },
     openGraph: {
       title: `${item.name} | ASCO Traders`,
       description,
@@ -110,8 +113,43 @@ export default async function ProductItemDetailPage({ params }: ItemPageProps) {
   // Related items from the same category (excluding current item)
   const relatedItems = category.items.filter((i) => i.id !== item.id);
 
+  const itemUrl = `${siteConfig.siteUrl}/products/${category.slug}/${item.id}`;
+  const itemJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: item.name,
+    image: `${siteConfig.siteUrl}${item.image}`,
+    description: `${item.name} in ASCO Traders' ${category.name} collection.`,
+    sku: item.id,
+    category: category.name,
+    brand: {
+      '@type': 'Brand',
+      name: 'ASCO Traders',
+    },
+    url: itemUrl,
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteConfig.siteUrl}/products` },
+      { '@type': 'ListItem', position: 3, name: category.name, item: `${siteConfig.siteUrl}/products/${category.slug}` },
+      { '@type': 'ListItem', position: 4, name: item.name, item: itemUrl },
+    ],
+  };
+
   return (
     <div className="bg-[#000613] min-h-screen text-ink pt-24 pb-16 sm:pt-28 lg:pt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="w-full max-w-7xl xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* ============ BREADCRUMB: Products > Category > Item ============ */}
         <nav

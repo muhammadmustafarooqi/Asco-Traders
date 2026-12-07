@@ -1,14 +1,17 @@
 import type { MetadataRoute } from 'next';
+import { siteConfig } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  // TODO: REMOVE BEFORE LAUNCH - Temporary disallow for staging/testing deployment
   return {
-    rules: {
-      userAgent: '*',
-      disallow: '/',
-    },
-    sitemap: 'https://www.ascotraders.com/sitemap.xml',
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
+    sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
+    host: siteConfig.siteUrl,
   };
 }

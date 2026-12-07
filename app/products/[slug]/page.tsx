@@ -33,15 +33,29 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   if (!category) {
     return {
-      title: 'Category Not Found | ASCO Innovative Technologies',
+      title: 'Category Not Found',
     };
   }
 
+  const categoryUrl = `${siteConfig.siteUrl}/products/${category.slug}`;
+
   return {
-    title: `${category.name} | ASCO Innovative Technologies`,
+    title: category.name,
     description: `${category.description} Explore all ${category.items.length} items and specifications in ${category.name}.`,
+    alternates: {
+      canonical: categoryUrl,
+    },
     openGraph: {
-      title: `${category.name} | ASCO Innovative Technologies`,
+      title: `${category.name} | ASCO Traders`,
+      description: category.description,
+      url: categoryUrl,
+      siteName: 'ASCO Traders',
+      type: 'website',
+      images: [category.image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${category.name} | ASCO Traders`,
       description: category.description,
       images: [category.image],
     },
@@ -64,10 +78,30 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
     notFound();
   }
 
+  const categoryJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.name,
+    description: category.description,
+    url: `${siteConfig.siteUrl}/products/${category.slug}`,
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteConfig.siteUrl}/products` },
+        { '@type': 'ListItem', position: 3, name: category.name, item: `${siteConfig.siteUrl}/products/${category.slug}` },
+      ],
+    },
+  };
+
   const otherCategories = categories.filter((c) => c.slug !== category.slug);
 
   return (
     <div className="bg-[#000613] min-h-screen text-ink pt-24 pb-16 sm:pt-28 lg:pt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryJsonLd) }}
+      />
       <div className="w-full max-w-7xl xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Link & Breadcrumb */}
         <div className="flex items-center gap-3 mb-8 text-xs sm:text-sm text-ink-muted">

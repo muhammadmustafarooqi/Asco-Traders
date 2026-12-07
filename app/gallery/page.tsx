@@ -1,18 +1,31 @@
 import type { Metadata } from 'next';
+import { siteConfig } from '@/lib/site';
 import { GalleryHero } from '@/components/GalleryHero';
 import { GalleryGrid } from '@/components/GalleryGrid';
 import { GlowDivider } from '@/components/GlowDivider';
 import { StayUpdated } from '@/components/StayUpdated';
 
 export const metadata: Metadata = {
-  title: 'Project Gallery | ASCO Innovative Technologies',
+  title: 'Project Gallery',
   description:
     'Discover ASCO’s completed architectural lighting installations across Pakistan — featuring luxury villa facades, contemporary ambient coves, pergolas, and commercial linear systems.',
+  alternates: {
+    canonical: `${siteConfig.siteUrl}/gallery`,
+  },
   openGraph: {
-    title: 'Project Gallery | ASCO Innovative Technologies',
+    title: 'Project Gallery | ASCO Traders',
     description:
       'Explore completed architectural LED lighting projects by ASCO Innovative Technologies across Pakistan.',
-    url: 'https://www.ascotraders.com/gallery',
+    url: `${siteConfig.siteUrl}/gallery`,
+    siteName: 'ASCO Traders',
+    type: 'website',
+    images: ['/asco_separate_images_webp/modern_house_blue_glow.webp'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Project Gallery | ASCO Traders',
+    description:
+      'Explore completed architectural LED lighting projects by ASCO Innovative Technologies across Pakistan.',
     images: ['/asco_separate_images_webp/modern_house_blue_glow.webp'],
   },
 };
