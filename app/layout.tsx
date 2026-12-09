@@ -48,15 +48,8 @@ export const metadata: Metadata = {
     canonical: siteConfig.siteUrl,
   },
   robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    index: false,
+    follow: false,
   },
   icons: {
     icon: '/favicon.png',
@@ -64,7 +57,7 @@ export const metadata: Metadata = {
     apple: '/favicon.png',
   },
   openGraph: {
-    title: 'ASCO Traders | Premium LED Rope, Strip & Profile Lights in Pakistan',
+    title: 'ASCO Traders | Premium LED Rope, Profile & Track Lights in Pakistan',
     description:
       'Premium LED lighting solutions for modern homes, commercial spaces, and architectural applications across Pakistan.',
     url: siteConfig.siteUrl,
@@ -82,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ASCO Traders | Premium LED Rope, Strip & Profile Lights in Pakistan',
+    title: 'ASCO Traders | Premium LED Rope, Profile & Track Lights in Pakistan',
     description:
       'Premium LED lighting solutions for modern homes, commercial spaces, and architectural applications across Pakistan.',
     images: ['/asco_separate_images_webp/01_modern_house_hero.webp'],

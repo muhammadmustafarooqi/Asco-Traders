@@ -42,7 +42,7 @@ export const galleryProjects: GalleryProject[] = [
     alt: 'Warm white ambient LED cove lighting in luxury open interior living space',
     description:
       'Seamless diffused cove illumination providing uniform, glare-free ambient brightness across double-height ceilings.',
-    productUsed: 'High-Density 2835 LED Strip Light + 25mm Profile',
+    productUsed: 'High-Density 2835 LED Rope Light + 25mm Profile',
   },
   {
     id: 'proj-03',
@@ -86,7 +86,7 @@ export const galleryProjects: GalleryProject[] = [
     alt: 'ASCO headquarters illuminated architectural facility at night with golden internal glow',
     description:
       'Heavy-duty commercial illumination highlighting corporate curtain walls and entrance portals with optical clarity.',
-    productUsed: 'Linear Commercial Battens & Tracklight Spotlights',
+    productUsed: 'Linear Track Lights & Spotlights',
   },
   {
     id: 'proj-07',
@@ -97,7 +97,7 @@ export const galleryProjects: GalleryProject[] = [
     alt: 'Landscaped garden walkway illuminated with subtle low-glare LED accent lighting',
     description:
       'Low-glare pathway markers and low-voltage landscape lighting integrated into lush foliage and stone curbs.',
-    productUsed: 'Outdoor Weatherproof LED Strip & Spotlights',
+    productUsed: 'Outdoor Weatherproof LED Rope Light & Spotlights',
   },
   {
     id: 'proj-08',

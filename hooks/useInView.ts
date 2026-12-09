@@ -22,8 +22,8 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
   useEffect(() => {
     // If running in an environment without IntersectionObserver, fallback to true immediately
     if (typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return;
+      const rafId = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(rafId);
     }
 
     // Check if user prefers reduced motion
@@ -32,8 +32,8 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      setInView(true);
-      return;
+      const rafId = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(rafId);
     }
 
     const element = ref.current;

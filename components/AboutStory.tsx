@@ -122,7 +122,7 @@ export function AboutStory() {
             <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[200px] sm:min-h-[220px] rounded-2xl border border-cyan-500/25 bg-[#00091d] overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
               <Image
                 src="/asco_separate_images_webp/about/led_strip_no_blue_border.webp"
-                alt="ASCO Premium LED Strip Light illuminated in golden amber glow coil on production bench"
+                alt="ASCO Premium LED Rope Light illuminated in golden amber glow coil on production bench"
                 fill
                 sizes="(max-width: 1024px) 100vw, 34vw"
                 className="object-cover object-center hover:scale-105 transition-transform duration-500 ease-out"

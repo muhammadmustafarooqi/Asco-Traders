@@ -31,8 +31,8 @@ export function CountUp({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      setValue(end);
-      return;
+      const rafId = requestAnimationFrame(() => setValue(end));
+      return () => cancelAnimationFrame(rafId);
     }
 
     let startTime: number | null = null;
